@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#edf4ef">
+  <title>Game lật thẻ — Memory game</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <main class="page">
+    <section class="game-card" aria-labelledby="game-title">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">✿</div>
+        <div>
+          <p class="eyebrow">TRÒ CHƠI GHI NHỚ</p>
+          <h1 id="game-title">Game lật thẻ</h1>
+        </div>
+        <button class="icon-button help-button" id="help-button" type="button" aria-label="Mở hướng dẫn">?</button>
+      </header>
+
+      <p class="intro">Lật thẻ, tìm những cặp hình giống nhau và ghi điểm nhé!</p>
+
+      <div class="game-panel">
+        <div class="game-toolbar">
+          <div class="score-box">
+            <span class="score-icon" aria-hidden="true">★</span>
+            <span>Điểm</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="moves-box"><span>Lượt lật</span><strong id="moves">0</strong></div>
+          <button class="new-game-button" id="new-game" type="button"><span aria-hidden="true">↻</span> Chơi lại</button>
+        </div>
+        <div class="message" id="message" aria-live="polite">Tìm đủ 6 cặp hình giống nhau!</div>
+        <div class="card-grid" id="card-grid" aria-label="Bàn chơi lật thẻ"></div>
+      </div>
+      <footer class="game-footer"><span class="pulse-dot"></span> Chúc bạn chơi vui!</footer>
+    </section>
+  </main>
+
+  <div class="modal" id="help-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <button class="icon-button close-button" id="close-help" type="button" aria-label="Đóng hướng dẫn">×</button>
+      <div class="help-heading">
+        <span class="help-badge" aria-hidden="true">✦</span>
+        <div><p class="eyebrow">CÁCH CHƠI</p><h2 id="help-title">Hướng dẫn các bước thực hiện</h2></div>
+      </div>
+      <div class="guide-art" aria-hidden="true">
+        <div class="guide-grid"><span>🍓</span><span>🍋</span><span>🍇</span><span>🍉</span><span>🍊</span><span>🥝</span></div>
+        <div class="guide-spark spark-one">✦</div><div class="guide-spark spark-two">✧</div>
+      </div>
+      <ol class="steps">
+        <li><span class="step-number">1</span><p>Quan sát các thẻ úp trên bàn chơi.</p><span class="step-icon">▦</span></li>
+        <li><span class="step-number">2</span><p>Nhấn vào một thẻ để lật và ghi nhớ hình ảnh.</p><span class="step-icon">🃏</span></li>
+        <li><span class="step-number">3</span><p>Lật thêm một thẻ để tìm hình giống với thẻ đầu tiên.</p><span class="step-icon">🔎</span></li>
+        <li><span class="step-number">4</span><p>Nếu hai hình giống nhau, bạn sẽ ghi điểm và giữ được cặp thẻ.</p><span class="step-icon">⭐</span></li>
+        <li><span class="step-number">5</span><p>Tìm đủ 6 cặp để hoàn thành trò chơi. Chúc bạn may mắn!</p><span class="step-icon">🎉</span></li>
+      </ol>
+      <button class="start-button" id="start-game" type="button">Bắt đầu chơi <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
+
+  <script src="code.js"></script>
+</body>
+</html>

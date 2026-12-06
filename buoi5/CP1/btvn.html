@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4effb">
+  <title>Hồ sơ cá nhân</title>
+  <style>
+    :root { font-family: Arial, sans-serif; color: #292434; background: #f5f1fa; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 28px 18px; background: radial-gradient(ellipse at 15% 15%, #fff 0, transparent 45%), linear-gradient(135deg, #f4effb, #e8f4ef); }
+    main { width: min(100%, 900px); margin: 0 auto; }
+    h1 { margin: 0 0 22px; color: #7048bf; text-align: center; font-size: clamp(25px, 4vw, 34px); }
+    .layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(270px, .9fr); align-items: start; gap: 20px; }
+    section { padding: 24px; border: 1px solid #e8e2ef; border-radius: 16px; background: #fff; box-shadow: 0 5px 16px #30253a12; }
+    h2 { margin: 0 0 20px; font-size: 22px; }
+    label { display: block; margin: 0 0 7px; font-weight: 700; }
+    input { width: 100%; margin-bottom: 14px; padding: 11px 12px; border: 1px solid #cfc7d9; border-radius: 8px; font: inherit; }
+    input:focus { outline: 3px solid #7048bf30; border-color: #7048bf; }
+    button { padding: 11px 18px; border: 0; border-radius: 8px; color: #fff; background: #7048bf; font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #59379e; }
+    .status { min-height: 22px; margin: 12px 0 0; color: #a12b38; font-size: 14px; }
+    .status.success { color: #24734a; }
+    .profile-card { text-align: center; background: #e4f7fc; }
+    .avatar { width: 120px; height: 120px; margin: 0 auto 16px; border: 4px solid #fff; border-radius: 50%; background: #d6edf3; object-fit: cover; }
+    .profile-name { margin: 0 0 12px; font-size: 21px; }
+    .profile-info { display: grid; gap: 9px; margin: 0; color: #514b59; overflow-wrap: anywhere; }
+    .profile-info p { margin: 0; }
+    .empty { color: #716b79; }
+    @media (max-width: 650px) { body { padding: 18px 12px; } .layout { grid-template-columns: 1fr; } section { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Tạo hồ sơ cá nhân</h1>
+    <div class="layout">
+      <section aria-labelledby="form-title">
+        <h2 id="form-title">Thông tin của bạn</h2>
+        <form id="user-form">
+          <label for="name">Họ và tên</label>
+          <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nguyễn Văn A">
+          <label for="email">Địa chỉ email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="ban@example.com">
+          <label for="phone">Số điện thoại</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="0912345678">
+          <label for="address">Địa chỉ</label>
+          <input id="address" name="address" type="text" autocomplete="street-address" required placeholder="Quận/Huyện, Tỉnh/Thành phố">
+          <label for="avatar">URL ảnh đại diện</label>
+          <input id="avatar" name="avatar" type="url" placeholder="https://example.com/avatar.jpg">
+          <button type="submit">Lưu hồ sơ</button>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="profile-card" aria-labelledby="profile-title">
+        <h2 id="profile-title">Hồ sơ cá nhân</h2>
+        <img class="avatar" id="profile-avatar" alt="Ảnh đại diện" hidden>
+        <h3 class="profile-name" id="profile-name">Chưa có hồ sơ</h3>
+        <div class="profile-info" id="profile-info"><p class="empty">Nhập thông tin và lưu để tạo hồ sơ.</p></div>
+      </section>
+    </div>
+  </main>
+  <script src="btvn.js"></script>
+</body>
+</html>
